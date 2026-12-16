@@ -1,0 +1,8 @@
+[package]
+name = "cards-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "ゲームのルールを WASM で書くための共通の部品（乱数、見え方、汎用の CPU、受け渡し）"
+
+[dependencies]
+serde_json = { workspace = true }

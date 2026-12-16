@@ -1,0 +1,12 @@
+[package]
+name = "sevens-rules"
+version = "0.1.0"
+edition = "2021"
+description = "七並べのルールと CPU の思考。WASM にしてブラウザと Node で動かす"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cards-sdk = { path = "../../../crates/cards-sdk" }
+serde_json = { workspace = true }

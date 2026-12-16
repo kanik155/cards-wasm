@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // 入口で WASM の場所を import.meta.url から求めるため、URL の型を使う
+    "lib": ["ES2022", "DOM"],
+    // テストで WASM の元のソースのハッシュを読むため
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - games/*
+  - apps/*
+  - tools/*
+
+onlyBuiltDependencies:
+  - esbuild

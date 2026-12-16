@@ -1,0 +1,12 @@
+[package]
+name = "daifugo-rules"
+version = "0.1.0"
+edition = "2021"
+description = "大富豪のルールと CPU の思考。WASM にしてブラウザと Node で動かす"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cards-sdk = { path = "../../../crates/cards-sdk" }
+serde_json = { workspace = true }

@@ -1,0 +1,17 @@
+{
+  "name": "cards",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.25.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "sim": "pnpm --filter @cards/sim start",
+    "wasm": "node tools/wasm/build.ts"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

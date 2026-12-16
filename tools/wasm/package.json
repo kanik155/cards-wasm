@@ -1,0 +1,11 @@
+{
+  "name": "@cards/wasm-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5"
+  }
+}

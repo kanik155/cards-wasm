@@ -1,0 +1,61 @@
+{
+  "id": "sevens",
+  "version": "0.1.0",
+  "players": { "min": 2, "max": 6, "default": 4 },
+  "zones": [
+    { "id": "hand", "owner": "each-player", "visibility": "owner", "layout": "hand" },
+    { "id": "board", "owner": "table", "visibility": "public", "layout": "suit-grid" },
+    { "id": "deck", "owner": "table", "visibility": "hidden", "layout": "deck" }
+  ],
+  "options": [
+    { "id": "rounds", "type": "integer", "min": 1, "max": 10, "default": 3, "label": "option.rounds" },
+    { "id": "passes", "type": "integer", "min": 0, "max": 5, "default": 3, "label": "option.passes" },
+    { "id": "tunnel", "type": "boolean", "default": false, "label": "option.tunnel" }
+  ],
+  "effects": {
+    "out": [
+      { "preset": "cutin", "text": "event.out", "color": "#6c757d" },
+      { "preset": "sfx", "sound": "buzzer" }
+    ],
+    "finish": [
+      { "preset": "banner", "text": "event.finish", "color": "#ffbe0b" },
+      { "preset": "confetti", "seat": "player" },
+      { "preset": "sfx", "sound": "fanfare" }
+    ],
+    "play": [{ "preset": "sfx", "sound": "card" }],
+    "pass": [{ "preset": "sfx", "sound": "pass" }],
+    "roundStart": [{ "preset": "sfx", "sound": "deal" }],
+    "roundEnd": [{ "preset": "summary" }]
+  },
+  "messages": {
+    "ja": {
+      "game.name": "七並べ",
+      "game.description": "7 から順に、同じマークの隣の札を並べていく。出せる札をわざと止めて、相手を困らせよう。パスには回数の上限がある。",
+      "option.rounds": "ラウンド数",
+      "option.passes": "パスできる回数",
+      "option.tunnel": "トンネル（A と K をつなげる）",
+      "action.play": "出す",
+      "action.pass": "パス",
+      "decision.play": "出す札を選ぶか、パスしてください（パスはあと {left} 回）",
+      "decision.lastPass": "出す札を選んでください（次にパスすると失格）",
+      "play.card": "{cards}",
+      "event.finish": "上がり！",
+      "event.out": "失格",
+      "log.play": "{seat}：{cards}",
+      "log.pass": "{seat}：パス（{count}回目）",
+      "log.out": "{seat}はパスの回数を超えて失格。手札を場に並べた",
+      "log.finish": "{seat}が{place}番目に上がった",
+      "log.roundStart": "ラウンド {round} 開始",
+      "log.roundEnd": "ラウンド {round} 終了",
+      "summary.round": "ラウンド {round} の結果",
+      "summary.points": "+{points}点",
+      "summary.total": "計 {score}点",
+      "status.round": "ラウンド {round}/{rounds}",
+      "status.tunnel": "トンネルあり",
+      "status.passes": "パス {count}/{max}",
+      "status.score": "{score}点",
+      "status.place": "{place}位",
+      "status.out": "失格"
+    }
+  }
+}

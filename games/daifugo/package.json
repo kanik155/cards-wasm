@@ -1,0 +1,19 @@
+{
+  "name": "@cards/daifugo",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@cards/cards": "workspace:*",
+    "@cards/engine": "workspace:*",
+    "@cards/wasm-host": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5"
+  }
+}

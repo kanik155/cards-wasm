@@ -1,0 +1,149 @@
+{
+  "id": "daifugo",
+  "version": "0.2.0",
+  "players": { "min": 3, "max": 6, "default": 4 },
+  "zones": [
+    { "id": "hand", "owner": "each-player", "visibility": "owner", "layout": "hand" },
+    { "id": "field", "owner": "table", "visibility": "public", "layout": "pile-top" },
+    { "id": "discard", "owner": "table", "visibility": "public", "layout": "pile" },
+    { "id": "deck", "owner": "table", "visibility": "hidden", "layout": "deck" }
+  ],
+  "options": [
+    { "id": "rounds", "type": "integer", "min": 1, "max": 20, "default": 5, "label": "option.rounds" },
+    { "id": "jokers", "type": "integer", "min": 0, "max": 2, "default": 1, "label": "option.jokers" },
+    { "id": "exchange", "type": "boolean", "default": true, "label": "option.exchange" },
+    { "id": "sequences", "type": "boolean", "default": true, "label": "option.sequences" },
+    { "id": "revolution", "type": "boolean", "default": true, "label": "option.revolution" },
+    { "id": "sequenceRevolution", "type": "boolean", "default": false, "label": "option.sequenceRevolution" },
+    { "id": "eightCut", "type": "boolean", "default": true, "label": "option.eightCut" },
+    { "id": "lock", "type": "boolean", "default": true, "label": "option.lock" },
+    { "id": "elevenBack", "type": "boolean", "default": true, "label": "option.elevenBack" },
+    { "id": "spade3Return", "type": "boolean", "default": true, "label": "option.spade3Return" },
+    { "id": "miyakoochi", "type": "boolean", "default": true, "label": "option.miyakoochi" },
+    { "id": "forbiddenFinish", "type": "boolean", "default": true, "label": "option.forbiddenFinish" },
+    { "id": "sevenPass", "type": "boolean", "default": false, "label": "option.sevenPass" },
+    { "id": "tenDiscard", "type": "boolean", "default": false, "label": "option.tenDiscard" }
+  ],
+  "effects": {
+    "revolution": [
+      { "preset": "cutin", "text": "event.revolution", "color": "#ff4f81" },
+      { "preset": "shake", "strength": 14 },
+      { "preset": "sfx", "sound": "impact" }
+    ],
+    "counterRevolution": [
+      { "preset": "cutin", "text": "event.counterRevolution", "color": "#4fa3ff" },
+      { "preset": "shake", "strength": 14 },
+      { "preset": "sfx", "sound": "impact" }
+    ],
+    "eightCut": [
+      { "preset": "banner", "text": "event.eightCut", "color": "#ff9f1c" },
+      { "preset": "sfx", "sound": "slash" }
+    ],
+    "elevenBack": [
+      { "preset": "banner", "text": "event.elevenBack", "color": "#8e6cff" },
+      { "preset": "sfx", "sound": "swap" }
+    ],
+    "spade3": [
+      { "preset": "cutin", "text": "event.spade3", "color": "#2ec4b6" },
+      { "preset": "flash" },
+      { "preset": "sfx", "sound": "impact" }
+    ],
+    "lock": [
+      { "preset": "banner", "text": "event.lock", "color": "#3a86ff" },
+      { "preset": "sfx", "sound": "lock" }
+    ],
+    "finish": [
+      { "preset": "banner", "text": "event.finish", "color": "#ffbe0b" },
+      { "preset": "confetti", "seat": "player" },
+      { "preset": "sfx", "sound": "fanfare" }
+    ],
+    "foul": [
+      { "preset": "banner", "text": "event.foul", "color": "#6c757d" },
+      { "preset": "sfx", "sound": "buzzer" }
+    ],
+    "miyakoochi": [
+      { "preset": "cutin", "text": "event.miyakoochi", "color": "#6c757d" },
+      { "preset": "sfx", "sound": "buzzer" }
+    ],
+    "sevenPass": [{ "preset": "sfx", "sound": "card" }],
+    "tenDiscard": [{ "preset": "sfx", "sound": "card" }],
+    "play": [{ "preset": "sfx", "sound": "card" }],
+    "pass": [{ "preset": "sfx", "sound": "pass" }],
+    "roundStart": [{ "preset": "sfx", "sound": "deal" }],
+    "roundEnd": [{ "preset": "summary" }]
+  },
+  "messages": {
+    "ja": {
+      "game.name": "大富豪",
+      "game.description": "手札を早く出し切った人が勝ち。革命や8切りで流れを変え、大富豪の座をねらおう。",
+      "option.rounds": "ラウンド数",
+      "option.jokers": "ジョーカーの枚数",
+      "option.exchange": "カード交換",
+      "option.sequences": "階段",
+      "option.revolution": "革命",
+      "option.sequenceRevolution": "階段革命（5枚以上）",
+      "option.eightCut": "8切り",
+      "option.lock": "しばり",
+      "option.elevenBack": "イレブンバック",
+      "option.spade3Return": "スペ3返し",
+      "option.miyakoochi": "都落ち",
+      "option.forbiddenFinish": "反則上がり",
+      "option.sevenPass": "7渡し",
+      "option.tenDiscard": "10捨て",
+      "action.play": "出す",
+      "action.pass": "パス",
+      "action.give": "渡す",
+      "action.discard": "捨てる",
+      "decision.play": "出す札を選んでください",
+      "decision.exchange": "{seat}に渡す札を{count}枚選んでください",
+      "decision.sevenPass": "{seat}に渡す札を{count}枚選んでください（7渡し）",
+      "decision.tenDiscard": "捨てる札を{count}枚選んでください（10捨て）",
+      "combo.single": "{cards}",
+      "combo.group": "{cards}（{count}枚）",
+      "combo.sequence": "{cards}（{from}〜{to}の階段）",
+      "event.revolution": "革命！",
+      "event.counterRevolution": "革命返し！",
+      "event.eightCut": "8切り",
+      "event.elevenBack": "イレブンバック",
+      "event.spade3": "スペ3返し！",
+      "event.lock": "しばり",
+      "event.finish": "上がり！",
+      "event.foul": "反則上がり",
+      "event.miyakoochi": "都落ち",
+      "log.play": "{seat}：{cards}",
+      "log.pass": "{seat}：パス",
+      "log.revolution": "革命が起きた",
+      "log.counterRevolution": "革命返しで元に戻った",
+      "log.eightCut": "8切りで場が流れた",
+      "log.elevenBack": "イレブンバック（場が流れるまで強さが逆転）",
+      "log.spade3": "スペ3返しで場が流れた",
+      "log.lock": "しばり（{suits}）",
+      "log.fieldCleared": "場が流れた",
+      "log.finish": "{seat}が{place}番目に上がった",
+      "log.foul": "{seat}は反則上がりで最下位",
+      "log.miyakoochi": "{seat}は都落ちで最下位",
+      "log.sevenPass": "{seat}が{to}に{count}枚渡した",
+      "log.tenDiscard": "{seat}が{cards}を捨てた",
+      "log.tribute": "{seat}が{to}に強い札を{count}枚渡した",
+      "log.exchange": "{seat}が{to}に{count}枚返した",
+      "log.roundStart": "ラウンド {round} 開始",
+      "log.roundEnd": "ラウンド {round} 終了",
+      "summary.round": "ラウンド {round} の結果",
+      "summary.points": "+{points}点",
+      "summary.total": "計 {score}点",
+      "status.round": "ラウンド {round}/{rounds}",
+      "status.revolution": "革命中",
+      "status.elevenBack": "イレブンバック中",
+      "status.lock": "しばり {suits}",
+      "status.score": "{score}点",
+      "status.place": "{place}位",
+      "status.out": "最下位",
+      "status.passed": "パス",
+      "title.daifugo": "大富豪",
+      "title.fugo": "富豪",
+      "title.heimin": "平民",
+      "title.hinmin": "貧民",
+      "title.daihinmin": "大貧民"
+    }
+  }
+}
